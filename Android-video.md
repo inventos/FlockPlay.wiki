@@ -141,12 +141,14 @@ public class ExampleActivity extends Activity {
     mProxyServer = new ProxyServer(options,this);
   }
 
-  @Override   public void onStop () {
+  @Override
+  public void onStop () {
     mProxyServer.pause();
     super.onStop();
   }
 
-  @Override   public void onStart () {
+  @Override
+  public void onStart () {
     super.onStart();
     if (mProxyServer.start(8089)) {
       mVideoView.setVideoURI(mProxyServer.preparePlaylist("http://flockplay.com/test/playlist.m3u8"));
@@ -155,7 +157,8 @@ public class ExampleActivity extends Activity {
     }
   }
 
-  @Override   protected void onDestroy() {
+  @Override
+  protected void onDestroy() {
     mProxyServer.destroy(this);    
     super.onDestroy();  
   }
