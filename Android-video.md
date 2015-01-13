@@ -19,7 +19,7 @@ P2P technology for the Android platform is a proxy server and P2P module.
 Before you use the library, make sure that you have the correct version of the compiler JAVA - 1.6. or higher.
 
 - The library has been developed for the platform Android 4.0 or higher.
-- Currently it supports two processor architecture - armeabi-v7a (armv7) or ia32 (x86).
+- Currently it supports two processor architecture - armeabi-v7a (armv7), ia32 (x86) and arm64-v8a (armv8).
 
 <a name="description-of-the-technology"></a>Version of the compiler
 -------------------------------------------------------------------
@@ -75,12 +75,43 @@ It has several fields:
 - `Options.tag` - translation identifier.
 - `Options.key` - key.
 
-After this, create an instance of the server.
-Server is implemented in the class `ru.inventos.flockplay.p2p.ProxyServer`.
-Constructor interface: 
+Next you have to implement interface and send object to server constructor.
 
 ```java
-public ProxyServer (ru.inventos.flockplay.p2p.ProxyServer.Options o, android.content.Context c)
+public interface AbstractMediaPlayer {
+    public int getCurrentPosition ();
+    public boolean isPlaying();
+}
+```
+Where:
+
+```java
+public int getCurrentPosition();
+```
+
+returns current playback position in milliseconds.
+
+Constructor interface:
+
+```java
+public ProxyServer (ProxyServer.Options o, Context c,AbstractMediaPlayer p);
+```
+
+Example could look like this:
+
+```java
+VideoView player = ...;
+AbstractMediaPlayer abstractMediaPlayer = new AbstractMediaPlayer() {
+    @Override
+    public int getCurrentPosition() {
+        return player.getCurrentPosition();
+    }
+    @Override
+    public boolean isPlaying() {
+        return player.isPlaying();
+    }
+};
+ProxyServer server = new ProxyServer(ops,getContext(),abstractMediaPlayer);
 ```
 
 After creating the server does not automatically start. Therefore, run it by: 
@@ -98,7 +129,7 @@ For this purpose the method:
 public android.net.Uri preparePlaylist (java.lang.String u)
 ```
 
-The resulting object is passed to the video player. 
+The resulting object is passed to the video player.
 
 In order to permanently shut down the server, use this method: 
 
@@ -127,41 +158,55 @@ Using the server class with `VideoView`:
 ***ExampleActivity.java***
 ```java
 public class ExampleActivity extends Activity {
-  private ProxyServer mProxyServer;
-  private VideoView mVideoView;
 
-  @Override
-  public void onCreate (Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    setContentView(R.layout.example_layout);
-    mVideoView = (VideoView)findViewById(R.id.video_view);
-    ProxyServer.Options options = new ProxyServer.Options();
-    options.tag = "github";
-    options.key = "demo";
-    mProxyServer = new ProxyServer(options,this);
-  }
+    private ProxyServer mProxyServer;
+    private VideoView mVideoView;
 
-  @Override
-  public void onStop () {
-    mProxyServer.pause();
-    super.onStop();
-  }
+    @Override
+    public void onCreate (Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.example_layout);
+        mVideoView = (VideoView)findViewById(R.id.video_view);
+        ProxyServer.Options options = new ProxyServer.Options();
+        options.tag = "github";
+        options.key = "demo";
+        AbstractMediaPlayer abstractMediaPlayer = new AbstractMediaPlayer() {
+            @Override
+            public int getCurrentPosition() {
+                return mVideoView.getCurrentPosition();
+            }
 
-  @Override
-  public void onStart () {
-    super.onStart();
-    if (mProxyServer.start(8089)) {
-      mVideoView.setVideoURI(mProxyServer.preparePlaylist("http://flockplay.com/test/playlist.m3u8"));
-      mVideoView.requestFocus();
-      mVideoView.start();
+            @Override
+            public boolean isPlaying() {
+                return mVideoView.isPlaying();
+            }
+        };
+        mProxyServer = new ProxyServer(options,this,abstractMediaPlayer);        
     }
-  }
 
-  @Override
-  protected void onDestroy() {
-    mProxyServer.destroy(this);    
-    super.onDestroy();  
-  }
+    @Override    
+    public void onStop () {
+        mProxyServer.pause();
+        super.onStop();
+    }
+
+    @Override
+    public void onStart () {
+        super.onStart();
+        if (mProxyServer.start(8089)) {
+            mVideoView.setVideoURI(mProxyServer.preparePlaylist("http://flockplay.com/test/playlist.m3u8"));
+            mProxyServer.onChangePlaylist();
+            mVideoView.requestFocus();
+            mVideoView.start();
+        }        
+    }
+
+    @Override
+    protected void onDestroy() {
+        mProxyServer.destroy(this);
+        super.onDestroy();
+    }
+
 }
 ```
 
