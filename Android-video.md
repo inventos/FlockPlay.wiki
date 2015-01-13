@@ -33,10 +33,10 @@ Before you use the library, make sure that you have the correct version of the c
 Next, you need to download the following library files.
 ***To avoid errors, use the recommended libs!***
 
-| Name                     | Recommended version | JAR                              | armeabi | armeabi-v7a                        | x86                                | x86_64 | mips |
+| Name                     | Recommended version | JAR                              | armeabi | armeabi-v7a                        | x86                                | x86_64 | arm64-v8a |
 |:------------------------:|:-------------------:|:--------------------------------:|:-------:|:----------------------------------:|:----------------------------------:|:------:|:----:|
-|android-async-http        | 1.4.4               | [android-async-http-1.4.4.jar]() |    -    |      -                             |  -                                 |   -    |  -   |
-|autobahn-ws 	           | 0.5.0               | [autobahn-0.5.0.jar]()           |    -    |      -                             |  -                                 |   -    |  -   |
+|android-async-http        | 1.4.4               | [android-async-http-1.4.4.jar](https://github.com/loopj/android-async-http/raw/master/releases/android-async-http-1.4.4.jar) |    -    |      -                             |  -                                 |   -    |  -   |
+|autobahn-ws 	           | 0.5.0               | [autobahn-0.5.0.jar](https://autobahn.s3.amazonaws.com/android/autobahn-0.5.0.jar)           |    -    |      -                             |  -                                 |   -    |  -   |
 |libjingle_peerconnection  | 3.52                | [libjingle_peerconnection.jar]() |    -    | [libjingle_peerconnection_so.so]() | [libjingle_peerconnection_so.so]() |   -    |  -   |
 |android-flockplay 	   |   -                 | [android-flockplay.jar]()        |    -    |      -                             |  -                                 |   -    |  -   |
 
@@ -195,7 +195,6 @@ public class ExampleActivity extends Activity {
         super.onStart();
         if (mProxyServer.start(8089)) {
             mVideoView.setVideoURI(mProxyServer.preparePlaylist("http://flockplay.com/test/playlist.m3u8"));
-            mProxyServer.onChangePlaylist();
             mVideoView.requestFocus();
             mVideoView.start();
         }        
