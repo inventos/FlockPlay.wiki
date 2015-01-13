@@ -11,7 +11,7 @@
 <a name="description-of-the-technology"></a>Description of the technology
 -------------------------------------------------------------------------
 
-P2P technology for the Android platform is a proxy server and P2P module. 
+FlockPlay technology for the Android platform is a proxy server and P2P module. 
 
 <a name="requirements"></a>Requirements
 ---------------------------------------
@@ -40,9 +40,7 @@ Next, you need to download the following library files.
 |libjingle_peerconnection  | 3.52                | [libjingle_peerconnection.jar]() |    -    | [libjingle_peerconnection_so.so]() | [libjingle_peerconnection_so.so]() |   -    |  -   |
 |android-flockplay 	   |   -                 | [android-flockplay.jar]()        |    -    |      -                             |  -                                 |   -    |  -   |
 
-Now add the JAR files to the _libs_ project and SO files in the folder _libs/armeabi-v7a_ and _libs/x86_, as shown in picture:
-
-![android_libs](https://peer-control.megacdn.ru/images/setup_android_libs.png)
+Now add the JAR files to the _libs_ project and SO files in the folders _libs/armeabi-v7a_, _libs/x86_ and _libs/arm64-v8a_.
 
 Next, add files to project build path.
 
@@ -54,8 +52,6 @@ Add in _AndroidManifest.xml_ file the following permissions:
 ```xml
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-<uses-permission android:name="android.permission.WRITE_INTERNAL_STORAGE"/>
-<uses-permission android:name="android.permission.READ_INTERNAL_STORAGE"/>
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/> 
@@ -64,7 +60,7 @@ Add in _AndroidManifest.xml_ file the following permissions:
 and information about the current SDK: 
 
 ```xml
-<uses-sdk android:minSdkVersion="14" /> 
+<uses-sdk android:minSdkVersion="14" android:targetSdkVersion="21"/> 
 ```
 
 <a name="usage"></a>Usage
