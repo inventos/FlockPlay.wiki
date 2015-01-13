@@ -19,7 +19,7 @@ FlockPlay technology for the Android platform is a proxy server and P2P module.
 Before you use the library, make sure that you have the correct version of the compiler JAVA - 1.6. or higher.
 
 - The library has been developed for the platform Android 4.0 or higher.
-- Currently it supports two processor architecture - armeabi-v7a (armv7), ia32 (x86) and arm64-v8a (armv8).
+- Currently it supports processor architectures - armeabi-v7a (armv7), ia32 (x86) and arm64-v8a (armv8).
 
 <a name="description-of-the-technology"></a>Version of the compiler
 -------------------------------------------------------------------
